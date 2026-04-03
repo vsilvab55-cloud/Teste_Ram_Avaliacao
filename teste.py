@@ -4,7 +4,7 @@ import time
 from PIL import Image
 
 def get_ram_usage():
-    """Retorna o consumo de RAM do processo atual em MB."""
+    # Retorna o consumo de RAM do processo atual em MB
     process = psutil.Process(os.getpid())
     # rss = Resident Set Size (memória física real ocupada)
     return process.memory_info().rss / (1024 * 1024)
@@ -35,15 +35,11 @@ def executar_experimento(caminho_imagem, num_copias=10):
         print(f"{i:<12} | {resultados_y[-1]:<20}")
 
     print("-" * 35)
-    print(f"\nDados para o seu Artigo:")
+    print(f"\nDados para serem utilizados:")
     print(f"X (Eixo Independente): {resultados_x}")
     print(f"Y (Eixo Dependente): {resultados_y}")
 
-# --- EXECUÇÃO ---
-# Certifique-se de ter uma imagem (ex: 'foto.jpg') na mesma pasta do script
-# Dica: Use uma imagem de alta resolução (4MB+) para que o degrau de RAM seja nítido
 if __name__ == "__main__":
-    # Substitua pelo nome de uma imagem que você tenha
     caminho = "Imagem_Detalhada.jpg" 
     
     if os.path.exists(caminho):
