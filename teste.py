@@ -4,9 +4,7 @@ import time
 from PIL import Image
 
 def get_ram_usage():
-    # Retorna o consumo de RAM do processo atual em MB
     process = psutil.Process(os.getpid())
-    # rss = Resident Set Size (memória física real ocupada)
     return process.memory_info().rss / (1024 * 1024)
 
 def executar_experimento(caminho_imagem, num_copias=10):
@@ -17,15 +15,12 @@ def executar_experimento(caminho_imagem, num_copias=10):
     resultados_x = []
     resultados_y = []
 
-    # 1. Medição inicial (Overhead do sistema antes da carga)
     img_base = Image.open(caminho_imagem)
     
     for i in range(0, num_copias + 1):
         if i > 0:
-            # Adiciona uma cópia da imagem na memória a cada iteração
             lista_de_imagens.append(img_base.copy())
         
-        # Pequena pausa para o SO estabilizar a leitura da RAM
         time.sleep(0.5)
         
         ram_atual = get_ram_usage()
@@ -39,10 +34,4 @@ def executar_experimento(caminho_imagem, num_copias=10):
     print(f"X (Eixo Independente): {resultados_x}")
     print(f"Y (Eixo Dependente): {resultados_y}")
 
-if __name__ == "__main__":
-    caminho = "Imagem_Detalhada.jpg" 
-    
-    if os.path.exists(caminho):
-        executar_experimento(caminho)
-    else:
-        print(f"Erro: Arquivo '{caminho}' não encontrado.")
+executar_experimento("Imagem_Detalhada.jpg")
